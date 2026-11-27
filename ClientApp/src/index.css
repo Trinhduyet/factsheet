@@ -251,8 +251,9 @@ select {
   .fs-toolbar-start, .fs-toolbar-end { gap: 5px; }
   .fs-company-select { max-width: 220px; }
   .fs-save-state { margin-right: 2px; }
-  .fs-inspector-layout { grid-template-columns: minmax(0, 1fr); }
-  .fs-properties-pane { display: none; }
+  .fs-inspector-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, .9fr); }
+  .fs-tree-pane { border-right: 0; border-bottom: 1px solid #e7ebef; }
+  .fs-properties-pane { display: flex; }
 }
 @media (max-width: 760px) {
   .fs-designer { grid-template-rows: 50px minmax(0, 1fr); }

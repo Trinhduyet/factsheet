@@ -80,7 +80,7 @@ function CompanyDesigner({ companyCode, companies, userName, onSignOut }: { comp
   const [aiScope, setAiScope] = useState<AiScope>("page");
   const [leftOpen, setLeftOpen] = useState(true);
   const [rightOpen, setRightOpen] = useState(true);
-  const [leftWidth, setLeftWidth] = useState(286);
+  const [leftWidth, setLeftWidth] = useState(380);
   const [rightWidth, setRightWidth] = useState(366);
   const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
   const [activityOpen, setActivityOpen] = useState(true);

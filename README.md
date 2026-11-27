@@ -71,4 +71,3 @@ See [docs/AI-HARNESS.md](docs/AI-HARNESS.md) for OpenRouter configuration, model
 Company codes are normalized to uppercase and must be 1–32 ASCII letters or digits, optionally joined by single hyphens. Company codes cannot be changed after creation. Deleting a company removes its complete workspace directory.
 
 Set up company-scoped accounts before opening the management UI. See [Management access](docs/MANAGEMENT-AUTH.md) for login and HTTPS, and [Publishing and rollback](docs/PUBLISHING.md) for the approval workflow and iframe configuration.
-

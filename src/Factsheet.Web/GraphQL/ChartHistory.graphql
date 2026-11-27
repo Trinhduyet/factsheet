@@ -1,0 +1,35 @@
+query ChartHistory($id: Int!, $toCurrency: String, $fromDate: DateTime, $toDate: DateTime, $fromDateHistory: DateTime, $toDateHistory: DateTime, $timeIntervalGrouping: Int, $adjClose: Boolean, $isIntraday: Boolean!) {
+  instrumentById(id: $id, exchangeCurrency: $toCurrency, adjClose: $adjClose) {
+    historicals(
+      where: {dateTime: {gte: $fromDateHistory, lte: $toDateHistory}}
+      first: 99999
+      order: {dateTime: ASC}
+    ) {
+      nodes {
+        close
+        dateTime
+        high
+        low
+        open
+        volume
+        instrumentId
+      }
+    }
+    intraday(
+      where: {dateTime: {gte: $fromDate, lte: $toDate}}
+      last: 3600
+      timeIntervalGrouping: $timeIntervalGrouping
+      order: {dateTime: ASC}
+    ) @include(if: $isIntraday) {
+      nodes {
+        close
+        dateTime
+        high
+        low
+        open
+        volume
+        instrumentId
+      }
+    }
+  }
+}

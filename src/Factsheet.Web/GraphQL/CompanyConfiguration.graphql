@@ -1,0 +1,14 @@
+query {
+  configuration {
+    setting {
+      companyName {
+        cultureCode
+        value
+      }
+      instruments {
+        id
+        default
+      }
+    }
+  }
+}

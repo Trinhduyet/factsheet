@@ -1,0 +1,76 @@
+query TickerUpdate($ids: [Int!]!, $adjClose: Boolean, $toCurrency: String, $additionalRealtimeIds: [Int!]!) {
+  instrumentByIds(ids: $ids, exchangeCurrency: $toCurrency, adjClose: $adjClose) {
+    shareName
+    id
+    symbol
+    isin
+    market {
+      translation {
+        cultureName
+        value
+      }
+      timezoneName
+      status {
+        isOpened
+        remainingTime
+      }
+      closeTimeLocal
+      openTimeLocal
+      timezone {
+        nameIANA
+      }
+      newsSources {
+        nodes {
+          id
+        }
+      }
+      abbreviation
+      businessDaysStoT
+    }
+    currency {
+      code
+      name
+      symbol
+    }
+    currentPrice {
+      open
+      date
+      bid
+      ask
+      high
+      low
+      volume
+      officialClose
+      officialCloseDate
+      tickerData {
+        last
+        change
+        changePercentage
+        prevClose
+      }
+    }
+    fifty_two_weeks: performance(period: FIFTY_TWO_WEEKS) {
+      highest
+    }
+    historicals(order: {dateTime: ASC}, first: 1) {
+      nodes {
+        dateTime
+      }
+    }
+    recentTradingDates: historicals(order: {dateTime: DESC}, first: 5) {
+      nodes {
+        dateTime
+      }
+    }
+  }
+  additionalRealtime: instrumentByIds(
+    ids: $additionalRealtimeIds
+    exchangeCurrency: $toCurrency
+  ) {
+    id
+    currentPrice {
+      officialClose
+      officialCloseDate
+    }
+  }
+}

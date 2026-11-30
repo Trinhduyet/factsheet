@@ -9,7 +9,7 @@ function landingPage(): string {
   const returnUrl = new URLSearchParams(window.location.search).get("returnUrl");
   if (returnUrl?.startsWith("/") && !returnUrl.startsWith("//") && !returnUrl.includes("\\")) {
     const target = new URL(returnUrl, window.location.origin);
-    if (target.origin === window.location.origin && /^\/(?:$|companies\/?$|(?:designer|data|settings)\/[^/]+\/?$)/.test(target.pathname)) {
+    if (target.origin === window.location.origin && /^\/(?:$|companies\/?$|(?:designer|data|settings|site-widget)\/[^/]+\/?$)/.test(target.pathname)) {
       return `${target.pathname}${target.search}${target.hash}`;
     }
   }

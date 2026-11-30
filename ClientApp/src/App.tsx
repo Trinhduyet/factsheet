@@ -5,11 +5,9 @@ import {
   BarChart3,
   Building2,
   Check,
-  ChevronDown,
-  CircleHelp,
   FileSpreadsheet,
+  Globe,
   LayoutTemplate,
-  MoreHorizontal,
   Plus,
   Search,
   Settings2,
@@ -21,6 +19,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { Input } from "@/components/ui/input";
 import { DesignerWorkspace } from "./DesignerWorkspace";
 import { FinancialDatasetWorkspace } from "./FinancialDatasetWorkspace";
+import { SiteWidgetWorkspace } from "./SiteWidgetWorkspace";
 import type { SignedInUser } from "./ManagementSession";
 
 type Company = {
@@ -121,10 +120,7 @@ function App({ user, signOut }: { user: SignedInUser; signOut: () => Promise<voi
     : companies[0]?.companyCode ?? "";
   const selectedCompany = companies.find(company => company.companyCode === selectedCode);
 
-  const openWorkspace = (section: string) => {
-    if (selectedCode) navigate(`/${section}/${selectedCode}`);
-    else navigate("/companies");
-  };
+  const workspacePath = (section: string) => selectedCode ? `/${section}/${selectedCode}` : "/companies";
 
   if (location.pathname.startsWith("/designer/")) {
     return <DesignerWorkspace
@@ -137,85 +133,53 @@ function App({ user, signOut }: { user: SignedInUser; signOut: () => Promise<voi
 
   return (
     <div className="min-h-screen bg-[#f6f7f9] text-slate-900">
-      <aside className="fixed inset-y-0 left-0 z-20 flex w-[252px] flex-col bg-[#101a28] px-4 text-slate-300">
-        <Link to="/companies" className="flex h-[76px] items-center gap-3 border-b border-white/10 px-2 text-white">
-          <span className="grid size-9 place-items-center rounded-xl bg-emerald-400 text-slate-950"><Sparkles size={19} /></span>
-          <span className="leading-tight"><span className="block text-[15px] font-semibold tracking-wide">Factsheet</span><span className="text-[11px] text-slate-400">STUDIO</span></span>
-        </Link>
-
-        <div className="mt-7 px-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Workspace</div>
-        <nav className="mt-2 space-y-1">
-          <SideLink to="/companies" icon={<Building2 size={17} />} label="Companies" />
-        </nav>
-
-        <div className="mt-8 flex items-center justify-between px-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-          <span>Company workspace</span><MoreHorizontal size={16} />
-        </div>
-        <label className="relative mt-2 block">
-          <select
-            value={selectedCode}
-            onChange={event => navigate(`/designer/${event.target.value}`)}
-            disabled={companies.length === 0}
-            className="h-10 w-full appearance-none rounded-lg border border-white/10 bg-white/[0.06] px-3 pr-9 text-left text-sm text-slate-200 outline-none focus:border-white/30 disabled:opacity-50"
-            aria-label="Select company workspace"
-          >
-            {companies.length === 0 && <option value="">No companies yet</option>}
-            {companies.map(company => <option className="bg-slate-900" key={company.companyCode} value={company.companyCode}>{company.name}</option>)}
-          </select>
-          <ChevronDown className="pointer-events-none absolute right-3 top-3 text-slate-500" size={15} />
-        </label>
-
-        <nav className="mt-3 space-y-1">
-          <WorkspaceLink onClick={() => openWorkspace("designer")} icon={<LayoutTemplate size={17} />} label="Factsheet designer" active={location.pathname.startsWith("/designer/")} disabled={!selectedCode} />
-          <WorkspaceLink onClick={() => openWorkspace("data")} icon={<FileSpreadsheet size={17} />} label="Financial data" active={location.pathname.startsWith("/data/")} disabled={!selectedCode} />
-          <WorkspaceLink onClick={() => openWorkspace("settings")} icon={<Settings2 size={17} />} label="Settings" active={location.pathname.startsWith("/settings/")} disabled={!selectedCode} />
-        </nav>
-
-        <div className="mt-auto border-t border-white/10 py-4">
-          <button className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left text-xs text-slate-400 hover:bg-white/5 hover:text-slate-200">
-            <CircleHelp size={16} /> Help center <ArrowUpRight className="ml-auto" size={14} />
-          </button>
-            <div className="mt-3 flex items-center gap-3 rounded-lg bg-white/[0.05] p-3">
-            <div className="grid size-8 place-items-center rounded-full bg-slate-700 text-xs font-semibold text-white">FS</div>
-            <div className="min-w-0"><div className="truncate text-xs font-medium text-white">Factsheet workspace</div><div className="text-[10px] text-slate-500">Company design studio</div></div>
-          </div>
-        </div>
-      </aside>
-
-      <div className="min-h-screen pl-[252px]">
-        <header className="flex h-[76px] items-center justify-between border-b border-slate-200/80 bg-white px-8">
-          <div className="flex items-center gap-2 text-sm text-slate-400"><span>Workspace</span><span>/</span><span className="font-medium text-slate-700">{location.pathname.startsWith("/companies") ? "Companies" : selectedCompany?.name ?? "Company"}</span></div>
-          <div className="flex items-center gap-4">
-            <span className="hidden text-xs text-slate-600 sm:inline">{user.userName}</span>
+      <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 sm:px-6 lg:px-8">
+          <Link to="/companies" className="flex shrink-0 items-center gap-2.5 text-slate-900">
+            <span className="grid size-9 place-items-center rounded-xl bg-emerald-400 text-slate-950"><Sparkles size={19} /></span>
+            <span className="leading-tight"><span className="block text-[15px] font-semibold tracking-wide">Factsheet</span><span className="text-[10px] font-medium tracking-[0.12em] text-slate-400">STUDIO</span></span>
+          </Link>
+          <nav className="order-3 flex w-full items-center gap-1 overflow-x-auto md:order-none md:w-auto md:flex-1" aria-label="CMS navigation">
+            <HeaderNavLink to="/companies" icon={<Building2 size={15} />} label="Companies" end />
+            <HeaderNavLink to={workspacePath("designer")} icon={<LayoutTemplate size={15} />} label="Designer" disabled={!selectedCode} />
+            <HeaderNavLink to={workspacePath("data")} icon={<FileSpreadsheet size={15} />} label="Financial data" disabled={!selectedCode} />
+            <HeaderNavLink to={workspacePath("site-widget")} icon={<Globe size={15} />} label="Site Widget" disabled={!selectedCode} />
+            <HeaderNavLink to={workspacePath("settings")} icon={<Settings2 size={15} />} label="Settings" disabled={!selectedCode} />
+          </nav>
+          <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+            <label className="hidden items-center gap-2 text-[11px] text-slate-500 sm:flex">
+              <span className="sr-only">Select company workspace</span>
+              <select value={selectedCode} onChange={event => navigate(`/designer/${encodeURIComponent(event.target.value)}`)} disabled={companies.length === 0} className="h-9 max-w-48 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-700 outline-none focus:border-emerald-600 disabled:opacity-50" aria-label="Select company workspace">
+                {companies.length === 0 && <option value="">No companies yet</option>}
+                {companies.map(company => <option key={company.companyCode} value={company.companyCode}>{company.name} · {company.companyCode}</option>)}
+              </select>
+            </label>
+            <span className="hidden text-xs text-slate-600 lg:inline">{user.userName}</span>
             <Button variant="ghost" size="sm" onClick={() => void signOut().catch(error => setLoadError(error.message))}>Sign out</Button>
           </div>
-        </header>
-        <main className="mx-auto w-full max-w-[1440px] px-8 py-9">
-          {loadError && <div role="alert" className="mb-5 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{loadError} <button className="ml-2 underline" onClick={() => void refreshCompanies()}>Retry</button></div>}
-          <Routes>
-            <Route path="/" element={<Navigate to="/companies" replace />} />
-            <Route path="/companies" element={<CompaniesPage companies={companies} loading={loadingCompanies} onChanged={refreshCompanies} isAdmin={user.isAdmin} />} />
-            <Route path="/designer/:companyCode" element={<WorkspacePage kind="designer" />} />
-            <Route path="/data/:companyCode" element={<WorkspacePage kind="data" />} />
-            <Route path="/settings/:companyCode" element={<WorkspacePage kind="settings" />} />
-            <Route path="*" element={<Navigate to="/companies" replace />} />
-          </Routes>
-        </main>
-      </div>
+        </div>
+      </header>
+      <main className="mx-auto w-full max-w-[1600px] px-4 py-7 sm:px-6 lg:px-8 lg:py-9">
+        {loadError && <div role="alert" className="mb-5 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{loadError} <button className="ml-2 underline" onClick={() => void refreshCompanies()}>Retry</button></div>}
+        <div className="mb-7 flex items-center gap-2 text-xs text-slate-400"><span>Workspace</span><span>/</span><span className="font-medium text-slate-700">{location.pathname.startsWith("/companies") ? "Companies" : location.pathname.startsWith("/site-widget/") ? "Site Widget" : selectedCompany?.name ?? "Company"}</span></div>
+        <Routes>
+          <Route path="/" element={<Navigate to="/companies" replace />} />
+          <Route path="/companies" element={<CompaniesPage companies={companies} loading={loadingCompanies} onChanged={refreshCompanies} isAdmin={user.isAdmin} />} />
+          <Route path="/designer/:companyCode" element={<WorkspacePage kind="designer" />} />
+          <Route path="/data/:companyCode" element={<WorkspacePage kind="data" />} />
+          <Route path="/settings/:companyCode" element={<WorkspacePage kind="settings" />} />
+          <Route path="/site-widget/:companyCode" element={<WorkspacePage kind="widget" />} />
+          <Route path="*" element={<Navigate to="/companies" replace />} />
+        </Routes>
+      </main>
     </div>
   );
 }
 
-function SideLink({ to, icon, label }: { to: string; icon: ReactNode; label: string }) {
-  return <NavLink to={to} className={({ isActive }) => `flex h-10 items-center gap-3 rounded-lg px-3 text-[13px] transition ${isActive ? "bg-white/10 font-medium text-white" : "text-slate-400 hover:bg-white/5 hover:text-slate-200"}`}>
-    {icon}{label}<span className="ml-auto rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-400">{label === "Companies" ? "600" : ""}</span>
-  </NavLink>;
-}
-
-function WorkspaceLink({ onClick, icon, label, active, disabled }: { onClick: () => void; icon: ReactNode; label: string; active: boolean; disabled: boolean }) {
-  return <button onClick={onClick} disabled={disabled} className={`flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-[13px] transition disabled:cursor-not-allowed disabled:opacity-40 ${active ? "bg-white/10 font-medium text-white" : "text-slate-400 hover:bg-white/5 hover:text-slate-200"}`}>
+function HeaderNavLink({ to, icon, label, disabled = false, end = false }: { to: string; icon: ReactNode; label: string; disabled?: boolean; end?: boolean }) {
+  return <NavLink to={disabled ? "/companies" : to} end={end} aria-disabled={disabled} onClick={event => { if (disabled) event.preventDefault(); }} className={({ isActive }) => `inline-flex h-9 shrink-0 items-center gap-2 rounded-lg px-3 text-[12px] font-medium transition ${disabled ? "cursor-not-allowed text-slate-300" : isActive ? "bg-emerald-50 text-emerald-800" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"}`}>
     {icon}{label}
-  </button>;
+  </NavLink>;
 }
 
 function CompaniesPage({ companies, loading, onChanged, isAdmin }: { companies: Company[]; loading: boolean; onChanged: () => Promise<void>; isAdmin: boolean }) {
@@ -380,7 +344,7 @@ function CompanyDialog({ company, onClose, onSaved }: { company?: Company; onClo
   </div>;
 }
 
-function WorkspacePage({ kind }: { kind: "designer" | "data" | "settings" }) {
+function WorkspacePage({ kind }: { kind: "designer" | "data" | "settings" | "widget" }) {
   const { companyCode = "" } = useParams();
   const [company, setCompany] = useState<Company | null>(null);
   const [error, setError] = useState("");
@@ -394,13 +358,14 @@ function WorkspacePage({ kind }: { kind: "designer" | "data" | "settings" }) {
     designer: { eyebrow: "FACTSHEET BUILDER", title: "Factsheet designer", icon: <LayoutTemplate size={19} />, description: "A focused canvas for building a public company factsheet." },
     data: { eyebrow: "FINANCIAL DATA", title: "Data workspace", icon: <FileSpreadsheet size={19} />, description: "Keep company financial datasets organized and ready for your factsheet." },
     settings: { eyebrow: "WORKSPACE SETTINGS", title: "Company settings", icon: <Settings2 size={19} />, description: "Manage the identity and configuration for this company workspace." },
+    widget: { eyebrow: "WEBSITE INTEGRATION", title: "Site Widget", icon: <Globe size={19} />, description: "Embed the published Factsheet on your company website." },
   }[kind];
 
   if (error) return <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-700">{error} <Link to="/companies" className="ml-2 underline">Back to companies</Link></div>;
   return <>
     <div className="mb-8 flex items-center gap-2 text-xs text-slate-400"><Link to="/companies" className="hover:text-slate-700">Companies</Link><span>/</span><span className="text-slate-600">{company?.name ?? companyCode}</span><span>/</span><span className="text-slate-600">{pages.title}</span></div>
     <div className="flex items-end justify-between"><div><div className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-[0.12em] text-emerald-700"><span className="grid size-7 place-items-center rounded-lg bg-emerald-50">{pages.icon}</span>{pages.eyebrow}</div><h1 className="text-[28px] font-semibold tracking-[-0.04em]">{pages.title}</h1><p className="mt-1 text-sm text-slate-500">{pages.description}</p></div><span className="rounded-md bg-white px-2.5 py-1.5 font-mono text-xs text-slate-500 shadow-sm ring-1 ring-slate-200">{companyCode}</span></div>
-    {kind === "designer" ? <DesignerWorkspace companyCode={companyCode} /> : kind === "data" ? <FinancialDatasetWorkspace companyCode={companyCode} /> : <Card className="mt-8"><CardHeader className="border-b border-slate-100"><CardTitle>{company?.name ?? "Loading workspace…"}</CardTitle><CardDescription>{company?.description || "Company identity and market data configuration."}</CardDescription></CardHeader><MarketDataSettingsPanel companyCode={companyCode} /></Card>}
+    {kind === "designer" ? <DesignerWorkspace companyCode={companyCode} /> : kind === "data" ? <FinancialDatasetWorkspace companyCode={companyCode} /> : kind === "widget" ? <SiteWidgetWorkspace companyCode={companyCode} /> : <Card className="mt-8"><CardHeader className="border-b border-slate-100"><CardTitle>{company?.name ?? "Loading workspace…"}</CardTitle><CardDescription>{company?.description || "Company identity and market data configuration."}</CardDescription></CardHeader><MarketDataSettingsPanel companyCode={companyCode} /></Card>}
   </>;
 }
 

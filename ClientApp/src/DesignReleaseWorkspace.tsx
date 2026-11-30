@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { Copy, RefreshCw } from "lucide-react";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { RefreshCw } from "lucide-react";
 import { jsonRequest, PublishingError, publishingRequest, releaseUrl, versionLabel, type Release, type ValidationResult, type Version } from "./lib/publishing";
 
 const CodeDiff = lazy(() => import("./MonacoWorkspace").then(module => ({ default: module.CodeDiff })));
@@ -182,60 +182,5 @@ export function DesignReleaseWorkspace({ companyCode, draft, dirty, draftBusy }:
         </div>}
       </>}
     </section>
-    {release?.designVersion && <IframeSnippet companyCode={companyCode} />}
   </div>;
-}
-
-function IframeSnippet({ companyCode }: { companyCode: string }) {
-  const [language, setLanguage] = useState("en");
-  const [copyStatus, setCopyStatus] = useState("");
-  const textarea = useRef<HTMLTextAreaElement>(null);
-  const lang = language.trim();
-  const valid = /^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,3}$/i.test(lang);
-  const url = `${window.location.origin}/embed/${encodeURIComponent(companyCode)}/${encodeURIComponent(lang)}`;
-  const snippet = valid ? `<iframe src="${url}" title="Company factsheet" width="100%" height="600" style="border:0" referrerpolicy="origin"></iframe>
-<script>
-(() => {
-  const frame = document.currentScript.previousElementSibling;
-  const origin = new URL(frame.src).origin;
-  window.addEventListener("message", event => {
-    if (event.origin !== origin || event.source !== frame.contentWindow) return;
-    const data = event.data;
-    if (data?.type !== "factsheet.resize" || !Number.isInteger(data.height)) return;
-    if (data.height >= 1 && data.height <= 100000) frame.height = String(data.height);
-  });
-})();
-</script>` : "";
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(snippet);
-      setCopyStatus("Copied iframe snippet.");
-    } catch {
-      textarea.current?.focus();
-      textarea.current?.select();
-      setCopyStatus("Snippet selected. Use your browser’s copy shortcut.");
-    }
-  };
-
-  return <section className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-3" aria-label="Public iframe">
-    <div className="flex flex-wrap items-end justify-between gap-2">
-      <div>
-        <h3 className="text-sm font-semibold text-slate-900">Public iframe</h3>
-        <p className="mt-1 text-xs text-slate-500">The embedding site’s origin must be allowed in the frame policy.</p>
-      </div>
-      <label className="flex items-center gap-2 text-xs text-slate-600">
-        Language
-        <input value={language} maxLength={30} onChange={event => { setLanguage(event.target.value); setCopyStatus(""); }} className={`${control} w-24 font-mono`} />
-      </label>
-    </div>
-    {valid ? <>
-      <a href={url} target="_blank" rel="noreferrer" className="block break-all text-xs font-medium text-emerald-800 underline">{url}</a>
-      <textarea ref={textarea} value={snippet} readOnly spellCheck={false} aria-label="Embeddable iframe snippet" className="min-h-28 w-full rounded-md border border-slate-200 bg-white p-2 font-mono text-[11px] text-slate-700" />
-      <div className="flex items-center gap-2">
-        <button type="button" className={control} onClick={() => void copy()}><Copy size={13} />Copy iframe snippet</button>
-        {copyStatus && <span role="status" className="text-xs text-slate-600">{copyStatus}</span>}
-      </div>
-    </> : <p role="alert" className="text-xs text-rose-700">Enter a language tag such as en, en-GB, or zh-Hant-TW.</p>}
-  </section>;
 }

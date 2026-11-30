@@ -26,7 +26,7 @@ Companies published before Phase 07 can still render from their legacy pointers.
 
 `/embed/{CompanyCode}/{language}` is stable across releases. The earlier `/embed/{CompanyCode}` route defaults to English. The tag sets the document language and the Scriban `language` variable. Authors supply any translated content in their design or data.
 
-Copy the iframe snippet from **Designer → Versions → Public iframe**. Add the exact parent origin, including scheme and nondefault port, to `FactsheetRuntime:AllowedParentOrigins` before embedding on another site. For example, set `FactsheetRuntime__AllowedParentOrigins__0` in the server environment. The trusted runtime sends resize messages only to the allowed referrer origin. The provided listener verifies both the sender origin and the iframe window. Private draft previews accept same-origin embedding only.
+Copy the iframe snippet from **Site Widget** in the company CMS workspace. Add the exact parent origin, including scheme and nondefault port, to `FactsheetRuntime:AllowedParentOrigins` before embedding on another site. For example, set `FactsheetRuntime__AllowedParentOrigins__0` in the server environment. The trusted runtime sends resize messages only to the allowed referrer origin. The provided listener verifies both the sender origin and the iframe window. Private draft previews accept same-origin embedding only.
 
 Public rendering reads one manifest and the immutable versions it references. It uses Scriban and the approved runtime assets and can serve published pages without an OpenRouter key. GraphQL data can still load for a design that uses market bindings. An absent market feed is represented as unavailable.
 

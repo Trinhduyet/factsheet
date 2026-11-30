@@ -4,7 +4,7 @@ Factsheet is a single deployable ASP.NET Core 10 application. Business services 
 
 Company records are JSON files managed by the company service. `IFileStorage` is the small filesystem boundary; the container uses `/data`, with one workspace at `/data/companies/{CompanyCode}`. Docker Compose mounts the persistent named volume `factsheet_data` there. Company codes are uppercase, unique without regard to input casing, 1–32 ASCII letters/digits with optional single hyphens, and the registry limit is 600.
 
-Management routes are `/companies`, `/designer/{companyCode}`, `/data/{companyCode}`, and `/settings/{companyCode}`. `/health` is the container health endpoint; `/api/companies` provides company CRUD.
+Management routes are `/companies`, `/designer/{companyCode}`, `/data/{companyCode}`, `/settings/{companyCode}`, and `/site-widget/{companyCode}`. Site Widget is a separate CMS page for the stable published iframe URL and embed snippet. `/health` is the container health endpoint; `/api/companies` provides company CRUD.
 
 Market data is an in-process capability. A typed `IHttpClientFactory` client calls Euroland GraphQL; operation documents are embedded from separate `.graphql` files. CompanyCode resolution uses the existing Share Graph configuration endpoint; ambiguous results require a manually supplied and GraphQL-validated `InstrumentId`. Each mapping stays inside that company's workspace. Full field and verification contracts are in `docs/GRAPHQL.md`.
 

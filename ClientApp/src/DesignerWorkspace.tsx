@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type * as Monaco from "monaco-editor";
 import {
-  ArrowLeft, ArrowUpRight, Check, ChevronDown, ChevronRight,
+  ArrowLeft, ArrowUpRight, Check, ChevronDown, ChevronRight, Globe,
   Code2, ExternalLink, Eye, FileCode2, FileSpreadsheet, History, LoaderCircle, Maximize2,
   MessageSquareText, MousePointer2, PanelLeftClose, PanelLeftOpen, PanelRightClose,
   PanelRightOpen, Paperclip, RefreshCw, Save, Send, Smartphone, Sparkles,
@@ -449,6 +449,7 @@ function CompanyDesigner({ companyCode, companies, userName, onSignOut }: { comp
       <div className="fs-toolbar-end">
         <span className={`fs-save-state ${dirty ? "is-dirty" : ""}`}><span className="fs-state-dot"/>{dirty ? "Unsaved" : "Draft saved"}</span>
         <a href={`/data/${encodeURIComponent(companyCode)}`} className="fs-toolbar-link" title="Excel Data"><FileSpreadsheet size={15}/><span>Excel Data</span></a>
+        <a href={`/site-widget/${encodeURIComponent(companyCode)}`} className="fs-toolbar-link" title="Site Widget"><Globe size={15}/><span>Site Widget</span></a>
         <button type="button" className="fs-toolbar-link" onClick={() => { setActiveTab("preview"); setLeftOpen(value => !value); }} title={leftOpen ? "Hide inspector" : "Show inspector"}>{leftOpen ? <PanelLeftClose size={16}/> : <PanelLeftOpen size={16}/>}</button>
         <button type="button" className="fs-toolbar-link" onClick={() => setRightOpen(value => !value)} title={rightOpen ? "Hide AI chat" : "Show AI chat"}>{rightOpen ? <PanelRightClose size={16}/> : <PanelRightOpen size={16}/>}</button>
         <button type="button" className="fs-toolbar-link" onClick={() => { if (window.document.fullscreenElement) void window.document.exitFullscreen(); else void window.document.documentElement.requestFullscreen(); }} title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}><Maximize2 size={15}/></button>
